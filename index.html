@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4f0">
+  <meta name="description" content="Francesco — progetti, data science, sistemi e ricerca.">
+  <title>FreyFlyy — Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="wrap top">
+    <a class="brand" href="#home">freyflyy<span>.</span></a>
+    <nav aria-label="Navigazione">
+      <a href="#projects">Progetti</a><a href="#about">Profilo</a>
+      <a href="#contact">Contatti</a><a href="https://github.com/FreyFlyy">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wrap hero" id="home">
+      <div>
+        <div class="eyebrow">Portfolio personale / <span id="hero-year">2026</span></div>
+        <h1>Costruisco.<br><em>Analizzo.</em><br>Imparo.</h1>
+        <p class="intro">Sono Francesco. Mi interessano data science, machine learning, sistemi Linux e strumenti software costruiti per risolvere problemi reali.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">Progetti ↓</a>
+          <a class="btn" href="https://github.com/FreyFlyy">Profilo GitHub ↗</a>
+        </div>
+      </div>
+      <aside class="terminal" aria-label="Interessi tecnici">
+        <div class="term-body">
+          <div><b>Interessi</b></div>
+          <div>— Data science</div><div>— Machine learning</div>
+          <div>— Linux e sistemi</div><div>— Software open source</div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">01 / Lavori</div><h2>Progetti</h2></div>
+          <div class="sub">Codice, esperimenti e strumenti.</div>
+        </div>
+        <div class="project-tools" role="group" aria-label="Filtra progetti">
+          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">Tutti</button>
+          <button class="filter-btn" type="button" data-filter="software" aria-pressed="false">Software</button>
+          <button class="filter-btn" type="button" data-filter="security" aria-pressed="false">Sicurezza</button>
+          <button class="filter-btn" type="button" data-filter="data" aria-pressed="false">Data science</button>
+          <label><span class="visually-hidden">Cerca progetti</span><input class="search-input" id="project-search" type="search" placeholder="Cerca un progetto…" aria-label="Cerca progetti"></label>
+        </div>
+        <div class="grid" id="project-grid">
+          <a class="card" data-category="software" href="https://github.com/FreyFlyy/Redoubt">
+            <div class="card-top"><span>01 — PRIVACY</span><span>↗</span></div>
+            <h3>Redoubt</h3>
+            <p>Applicazione di messaggistica P2P con cifratura end-to-end e attenzione alla sicurezza del client.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Cryptography</span><span class="tag">Open source</span></div>
+          </a>
+          <a class="card" data-category="security" href="https://github.com/FreyFlyy">
+            <div class="card-top"><span>02 — SECURITY</span><span>↗</span></div>
+            <h3>LightIDS</h3>
+            <p>Sistema di intrusion detection per sperimentare con analisi del traffico e sicurezza di rete.</p>
+            <div class="tags"><span class="tag">Security</span><span class="tag">Python</span><span class="tag">Networking</span></div>
+          </a>
+          <a class="card" data-category="data" href="https://github.com/FreyFlyy/data-science-projects">
+            <div class="card-top"><span>03 — DATA</span><span>↗</span></div>
+            <h3>Data Science Lab</h3>
+            <p>Notebook, analisi esplorative e modelli di machine learning.</p>
+            <div class="tags"><span class="tag">Data science</span><span class="tag">ML</span><span class="tag">Python</span></div>
+          </a>
+        </div>
+        <p class="project-empty" id="project-empty" hidden>Nessun progetto corrisponde alla ricerca.</p>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap">
+        <div class="section-head"><div><div class="eyebrow">02 / Profilo</div><h2>Profilo</h2></div></div>
+        <div class="about">
+          <p>Mi interessa capire come funzionano i sistemi e trasformare le idee in progetti verificabili. Qui raccolgo il lavoro su software, dati, matematica e fisica.</p>
+          <div class="stack">
+            <span>Python</span><span>Linux</span><span>Git</span><span>Data analysis</span>
+            <span>Machine learning</span><span>Networking</span><span>SQL</span><span>Open source</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="wrap">
+        <div class="contact">
+          <div><div class="eyebrow">03 / Contatti</div><h2>Contatti</h2><div class="sub">Feedback, collaborazioni e discussioni tecniche.</div></div>
+          <a class="btn primary" href="https://github.com/FreyFlyy">Profilo GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>© <span id="year">2026</span> FreyFlyy</span>
+    <span>HTML · CSS · JavaScript</span><a href="#home">Torna su ↑</a>
+  </footer>
+</body>
+</html>
