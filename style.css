@@ -89,6 +89,8 @@ h3 {
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
   color: var(--ink);
   font-size: 22px;
   font-weight: 600;
@@ -96,9 +98,29 @@ h3 {
   text-decoration: none;
 }
 
-.brand::after {
+.brand-name::after {
   content: ".";
   color: var(--accent);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  margin-left: 8px;
+  border-radius: 50%;
+  background: #5bd68a;
+  animation: status-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes status-pulse {
+  0%,
+  100% {
+    background: #5bd68a;
+  }
+
+  50% {
+    background: var(--soft);
+  }
 }
 
 .brand:hover {
@@ -151,11 +173,12 @@ nav a:hover {
 /* Introduzione */
 
 .intro {
+  --intro-bottom: 64px;
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
   gap: 56px;
   align-items: start;
-  padding: 72px 0 64px;
+  padding: 72px 0 var(--intro-bottom);
 }
 
 .kicker {
@@ -186,6 +209,34 @@ h1 {
   font-size: 15px;
 }
 
+.intro-punchline {
+  margin: 32px 0 0;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.intro-punchline p {
+  margin: 0 0 1em;
+}
+
+.intro-punchline p:last-child {
+  margin-bottom: 0;
+  padding-left: 16px;
+  border-left: 2px solid var(--accent);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.intro-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: stretch;
+  min-width: 0;
+  margin-bottom: calc(-1 * var(--intro-bottom));
+}
+
 /* Spazi per le foto */
 
 .photo {
@@ -201,9 +252,14 @@ h1 {
 }
 
 .photo > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.portrait > img {
   position: absolute;
   inset: 8px;
-  display: block;
   width: calc(100% - 16px);
   height: calc(100% - 16px);
   object-fit: cover;
@@ -216,6 +272,55 @@ h1 {
   object-fit: cover;
 }
 
+/* Anteprima Curriculum Vitae */
+
+.cv-block {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 50px 0;
+}
+
+.photo.cv-preview {
+  width: 125px;
+  max-width: 100%;
+  padding: 4px;
+}
+
+.cv-actions {
+  margin: 0;
+}
+
+.button {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  background: var(--accent);
+  color: var(--paper);
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.button:hover {
+  border-color: #f18a80;
+  background: #f18a80;
+  color: var(--paper);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 /* Slideshow per figure con più immagini */
 
 .photo.is-carousel {
@@ -225,7 +330,7 @@ h1 {
 .carousel-viewport {
   position: relative;
   width: 100%;
-  height: 100%;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   cursor: grab;
   touch-action: pan-y;
@@ -383,10 +488,11 @@ h1 {
   aspect-ratio: 1 / 1;
 }
 
-.project-photo {
-  aspect-ratio: 16 / 10;
-  min-height: 354px;
-  max-height: 400px;
+/* Tutte le foto tranne profilo e anteprima CV: 400px di larghezza, altezza proporzionale */
+.photo:not(.portrait):not(.cv-preview) {
+  width: 400px;
+  max-width: 100%;
+  height: auto;
 }
 
 /* Sezioni */
@@ -423,7 +529,7 @@ h1 {
 
 .story-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  grid-template-columns: 400px minmax(0, 1fr);
   gap: 36px;
   align-items: center;
   padding: 32px 0;
@@ -435,18 +541,16 @@ h1 {
   border-top: 0;
 }
 
+.story-row:nth-child(even) {
+  grid-template-columns: minmax(0, 1fr) 400px;
+}
+
 .story-row:nth-child(even) .story-photo {
   order: 2;
 }
 
 .story-row:nth-child(even) .story-text {
   order: 1;
-}
-
-.story-photo {
-  aspect-ratio: 4 / 3;
-  min-height: 380px;
-  max-height: 400px;
 }
 
 .story-text p {
@@ -469,6 +573,39 @@ h1 {
   max-width: 68ch;
 }
 
+.skills-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 36px;
+  margin: 0;
+}
+
+.skills-list dt {
+  margin-bottom: 4px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.skills-list dd {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.skills-languages {
+  margin-top: 24px !important;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.skills-languages strong {
+  color: var(--ink);
+}
+
 .muted {
   color: var(--muted);
 }
@@ -482,7 +619,7 @@ h1 {
 
 .edu-item {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  grid-template-columns: 400px minmax(0, 1fr);
   gap: 36px;
   align-items: center;
   padding: 32px 0;
@@ -495,7 +632,7 @@ h1 {
 }
 
 .edu-item:nth-child(even) {
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) 400px;
 }
 
 .edu-item:nth-child(even) .edu-photo {
@@ -504,12 +641,6 @@ h1 {
 
 .edu-item:nth-child(even) .edu-text {
   order: 1;
-}
-
-.edu-photo {
-  aspect-ratio: 4 / 3;
-  min-height: 350px;
-  max-height: 400px;
 }
 
 .edu-text h3 {
@@ -535,11 +666,15 @@ h1 {
 
 .project {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  grid-template-columns: 400px minmax(0, 1fr);
   gap: 36px;
   align-items: center;
   padding: 36px 0;
   border-top: 1px solid var(--rule);
+}
+
+.project:nth-of-type(even) {
+  grid-template-columns: minmax(0, 1fr) 400px;
 }
 
 .project:nth-of-type(even) .project-photo {
@@ -548,6 +683,14 @@ h1 {
 
 .project:nth-of-type(even) .project-text {
   order: 1;
+}
+
+.project.project-text-only {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.project-text-only .project-text {
+  max-width: 68ch;
 }
 
 .project-text h3 {
@@ -570,6 +713,18 @@ h1 {
 #contact p {
   max-width: 60ch;
   margin: 0 0 1em;
+}
+
+#contact .contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+}
+
+#contact .contact-actions p {
+  max-width: none;
+  margin: 0;
 }
 
 /* Footer */
@@ -602,17 +757,28 @@ h1 {
   }
 
   .intro {
+    --intro-bottom: 44px;
     grid-template-columns: 1fr;
     gap: 36px;
-    padding: 48px 0 44px;
+    padding: 48px 0 var(--intro-bottom);
   }
 
   .portrait {
     max-width: 345px;
   }
 
+  .story-row:nth-child(even),
+  .edu-item:nth-child(even),
+  .project:nth-of-type(even) {
+    grid-template-columns: 1fr;
+  }
+
   .section {
     padding: 48px 0;
+  }
+
+  .skills-list {
+    grid-template-columns: 1fr;
   }
 
   .project {
@@ -662,5 +828,9 @@ h1 {
 
   .carousel-track {
     transition: none;
+  }
+
+  .status-dot {
+    animation: none;
   }
 }

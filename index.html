@@ -12,8 +12,9 @@
 <body>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="#home">FreyFlyy</a>
+      <a class="brand" href="#home"><span class="brand-name">FreyFlyy</span><span class="status-dot" aria-hidden="true"></span></a>
       <nav aria-label="Navigation" data-it-aria-label="Navigazione">
+        <a href="#cv">CV</a>
         <a href="#about" data-it="Profilo">Profile</a>
         <a href="#education" data-it="Istruzione">Education</a>
         <a href="#projects" data-it="Progetti">Projects</a>
@@ -29,12 +30,35 @@
       <div class="intro-text">
         <p class="kicker" data-it="Chi sono">About me</p>
         <h1 data-it="Ciao, sono Francesco.">Hi, I'm Francesco.</h1>
-        <p class="lead" data-it="Mi occupo di codice, dati e sistemi. Questo è il mio spazio personale, dove raccolgo i progetti a cui lavoro e gli argomenti che seguo.">I work with code, data and systems. This is my personal space, where I collect the projects I work on and the topics I follow.</p>
+        <p class="lead" data-it="Sono uno studente appassionato di codice, dati e sistemi. Questo è il mio spazio personale, dove raccolgo i progetti a cui lavoro e gli argomenti che seguo.">I'm a student passionate about code, data and systems. This is my personal space, where I collect the projects I work on and the topics I follow.</p>
+
+        <blockquote class="intro-punchline">
+          <p data-it="Vengo da un piccolo paese vicino ad Attimis, in provincia di Udine, dove la banda internet è così limitata che devo programmare i download per la notte e dove i computer non sono esattamente un argomento comune. Ho imparato a ottimizzare il mio tempo e a sfruttare al meglio le risorse a disposizione. Ora, con una macchina molto più potente, ho l'opportunità di spingermi più avanti che mai.">I come from a small town near Attimis, UD, where internet bandwidth is so limited that I have to schedule downloads overnight, and where computers are not exactly a common topic. I learned to optimize my time and make the most of the resources available to me. Now, with a much more capable machine, I have the opportunity to push further than ever.</p>
+          <p data-it="Non scrivo solo codice. So cosa serve per costruire, mantenere e pubblicare un'applicazione ben documentata.">I don't just code. I know what it takes to build, maintain and ship a well-documented application.</p>
+        </blockquote>
       </div>
 
-      <figure class="photo portrait">
-        <img src="images/Profile.png" alt="Photo of Francesco" data-it-alt="Foto di Francesco" width="800" height="800">
-      </figure>
+      <div class="intro-side">
+        <figure class="photo portrait">
+          <img src="images/Profile.png" alt="Photo of Francesco" data-it-alt="Foto di Francesco" width="800" height="800">
+        </figure>
+
+        <div class="cv-block" id="cv">
+          <figure class="photo cv-preview">
+            <img
+              src="assets/CV-preview.png"
+              alt="First page of Francesco's CV"
+              data-it-alt="Prima pagina del CV di Francesco"
+              loading="lazy"
+              width="600"
+              height="777"
+            >
+          </figure>
+          <p class="cv-actions">
+            <a class="button" href="assets/CV.pdf" download data-it="Scarica il CV (PDF)">Download CV (PDF)</a>
+          </p>
+        </div>
+      </div>
     </section>
 
     <section class="section" id="about">
@@ -70,6 +94,32 @@
           </div>
         </article>
       </div>
+
+      <div class="skills">
+        <h3 data-it="Competenze tecniche">Technical skills</h3>
+        <dl class="skills-list">
+          <div>
+            <dt data-it="Programmazione e Data Science">Programming &amp; Data Science</dt>
+            <dd data-it="Python & C, pandas, NumPy, Matplotlib, Jupyter Notebook.">Python & C, pandas, NumPy, Matplotlib, Jupyter Notebooks.</dd>
+          </div>
+          <div>
+            <dt data-it="Machine Learning e Statistica">Machine Learning &amp; Statistics</dt>
+            <dd data-it="Regressione, classificazione, scikit-learn, PyTorch, reti neurali, feature engineering, pulizia dei dati, validazione e calibrazione dei modelli.">Regression, classification, scikit-learn, PyTorch, neural networks, feature engineering, data cleaning, model validation &amp; calibration.</dd>
+          </div>
+          <div>
+            <dt data-it="Cybersecurity e Reti">Cybersecurity &amp; Networking</dt>
+            <dd data-it="TCP/IP, DNS, HTTP/HTTPS, analisi di pacchetti e log, autenticazione, cifratura e principali vettori di attacco (SQLi, XSS, DoS).">TCP/IP, DNS, HTTP/HTTPS, packet and log analysis, authentication, encryption and common attack vectors (SQLi, XSS, DoS).</dd>
+          </div>
+          <div>
+            <dt data-it="Sistemi e DevOps">Systems &amp; DevOps</dt>
+            <dd data-it="Linux/Bash, Git/GitHub, Issue e PR, GitHub Actions, gestione delle release e degli ambienti, deploy di applicazioni web (Flask, Gradio).">Linux/Bash, Git/GitHub, Issues &amp; PRs, GitHub Actions, release and environment management, web application deployment (Flask, Gradio).</dd>
+          </div>
+        </dl>
+        <p class="skills-languages">
+          <strong data-it="LINGUE">LANGUAGES</strong>:
+          <span data-it="Italiano (madrelingua), Inglese (C1)">Italian (native), English (C1)</span>
+        </p>
+      </div>
     </section>
 
     <section class="section" id="education">
@@ -84,7 +134,7 @@
           <div class="edu-text">
             <h3 data-it="Percorso Cyberchallenge.IT">Cyberchallenge.IT Program</h3>
             <p class="edu-date" data-it="Feb 26 — Mag 26">Feb 26 — May 26</p>
-            <p class="edu-desc" data-it="Percorso di formazione ed esercitazione pratica su temi di cybersecurity. Partecipazione tramite la squadra dell'Università di Udine per anno 2026">A training and hands-on program on cybersecurity topics. Participated through the UniUD team in 2026.</p>
+            <p class="edu-desc" data-it="Percorso di formazione ed esercitazione pratica su temi di cybersecurity. Partecipazione tramite la squadra dell'Università di Udine per il 2026 e a competizioni CTF pubbliche come wpctf.">A training and hands-on program on cybersecurity topics. Participated through the UniUD team in 2026 and took part in public CTF competitions such as wpctf.</p>
           </div>
         </article>
 
@@ -95,8 +145,8 @@
           </figure>
           <div class="edu-text">
             <h3 data-it="Liceo Scientifico G. Marinelli">G. Marinelli Scientific High School</h3>
-            <p class="edu-date" data-it="Set 22 — Presente">Sep 22 — Present</p>
-            <p class="edu-desc" data-it="Studio scientifico tradizionale per conseguire una maturità scientifica. Eccellenza matematica e vincitore della fase d'istituto delle olimpiadi di Fisica per l'anno 26/27">Traditional scientific education leading to a scientific high school diploma. Excellence in mathematics and winner of the school round of the Physics Olympiad for the 2026/27 school year.</p>
+            <p class="edu-date" data-it="Set 22 — Lug 27 (previsto)">Sep 22 — Jul 27 (expected)</p>
+            <p class="edu-desc" data-it="Studio scientifico tradizionale per conseguire una maturità scientifica. Membro della squadra di Fisica della scuola, con qualificazione regolare alla fase regionale, ottimi risultati in matematica e vincitore della fase d'istituto delle olimpiadi di Fisica per l'anno 26/27.">Traditional scientific education leading to a scientific high school diploma. Member of the school Physics team, regularly qualifying for the regional stage, with consistently strong results in mathematics and winner of the school round of the Physics Olympiad for the 2026/27 school year.</p>
           </div>
         </article>
       </div>
@@ -141,12 +191,28 @@
           <p class="project-link"><a href="https://github.com/FreyFlyy/data-science-projects" data-it="Vedi su GitHub →">View on GitHub →</a></p>
         </div>
       </article>
+
+      <article class="project project-text-only">
+        <div class="project-text">
+          <h3>UCI — Taiwan Credit Lending</h3>
+          <p data-it="Pipeline di machine learning end-to-end per prevedere la probabilità di default creditizio e massimizzare il profitto atteso invece dell'accuratezza. Include feature engineering, calibrazione delle probabilità, gestione dello sbilanciamento delle classi, test di robustezza, spiegabilità con SHAP e un'interfaccia di reportistica interattiva. Ha migliorato il profitto atteso di circa il 2% rispetto alla strategia &quot;approva tutti&quot;, pari a circa 5 milioni di dollari in più all'anno su un portafoglio di 2 milioni di clienti.">An end-to-end machine learning pipeline that predicts credit default probability and maximizes expected profit instead of accuracy. It includes feature engineering, probability calibration, class-imbalance handling, robustness testing, SHAP explainability and an interactive reporting interface. Improved expected profit by about 2% over the &quot;approve all&quot; baseline, roughly $5M more per year on a 2M-customer portfolio.</p>
+          <p class="project-link"><a href="https://github.com/FreyFlyy/data-science-projects/tree/main/taiwan-robust-explainable-credit-lend-(ENG)" data-it="Vedi su GitHub →">View on GitHub →</a></p>
+        </div>
+      </article>
     </section>
 
     <section class="section" id="contact">
       <h2 data-it="Contatti">Contacts</h2>
-      <p data-it="Per feedback, collaborazioni o proposte commerciali, mi trovi su GitHub.">For feedback, collaborations or business proposals, you can find me on GitHub.</p>
-      <p class="project-link"><a href="https://github.com/FreyFlyy">github.com/FreyFlyy →</a></p>
+      <p data-it="Per feedback, collaborazioni o proposte commerciali, mi trovi su GitHub, LinkedIn, Hugging Face o via email.">For feedback, collaborations or business proposals, you can reach me on GitHub, LinkedIn, Hugging Face or by email.</p>
+      <div class="contact-actions">
+        <p class="project-link"><a href="https://github.com/FreyFlyy">GitHub →</a></p>
+        <p class="project-link"><a href="https://www.linkedin.com/in/francesco-scolz/">LinkedIn →</a></p>
+        <p class="project-link"><a href="https://huggingface.co/freyflyy">Hugging Face →</a></p>
+        <p class="project-link"><a href="mailto:francesco.scolz@gmail.com">Email →</a></p>
+        <p class="project-link">
+          <a href="https://github.com/sponsors/FreyFlyy" data-it="Sponsorizzami →">Sponsor me →</a>
+        </p>
+      </div>
     </section>
   </main>
 

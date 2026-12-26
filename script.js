@@ -78,27 +78,33 @@
       figure.replaceChildren(viewport, prevButton, nextButton, counter);
 
       /**
-       * Sceglie un formato di compromesso per tutto il carrellino:
-       * larghezza massima e altezza massima tra tutte le immagini.
-       * Le immagini restano intere (contain) e i bordi liberi vengono
-       * riempiti da una copia sfocata dell'immagine stessa.
+       * Mantiene l'altezza del carrellino pari a quella della foto più alta
+       * (alla larghezza impostata dal CSS). Le foto più basse restano intere
+       * e i bordi liberi vengono riempiti dalla copia sfocata dell'immagine.
        */
-      function updateCompromiseRatio() {
-        let maxWidth = 0;
-        let maxHeight = 0;
+      function updateCarouselRatio() {
+        let tallest = null;
 
         images.forEach((img) => {
-          if (img.naturalWidth > 0 && img.naturalHeight > 0) {
-            maxWidth = Math.max(maxWidth, img.naturalWidth);
-            maxHeight = Math.max(maxHeight, img.naturalHeight);
+          if (img.naturalWidth === 0 || img.naturalHeight === 0) {
+            return;
+          }
+
+          if (
+            !tallest ||
+            img.naturalHeight / img.naturalWidth >
+              tallest.naturalHeight / tallest.naturalWidth
+          ) {
+            tallest = img;
           }
         });
 
-        if (maxWidth === 0 || maxHeight === 0) {
+        if (!tallest) {
           return;
         }
 
-        figure.style.aspectRatio = `${maxWidth} / ${maxHeight}`;
+        viewport.style.aspectRatio =
+          `${tallest.naturalWidth} / ${tallest.naturalHeight}`;
       }
 
       function update() {
@@ -115,10 +121,11 @@
       }
 
       images.forEach((img) => {
-        img.addEventListener("load", updateCompromiseRatio);
+        img.addEventListener("load", updateCarouselRatio);
       });
 
-      updateCompromiseRatio();
+      updateCarouselRatio();
+      update();
 
       function goTo(nextIndex) {
         const wrapped = ((nextIndex % total) + total) % total;
@@ -199,8 +206,6 @@
         },
         { passive: true }
       );
-
-      update();
     });
   }
 

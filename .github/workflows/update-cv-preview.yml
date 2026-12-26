@@ -1,0 +1,55 @@
+name: Update CV preview
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - assets/CV.pdf
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-cv-preview
+  cancel-in-progress: false
+
+jobs:
+  update-preview:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+          python3 -m pip install --quiet pillow
+
+      - name: Update CV preview
+        run: python3 scripts/update_cv_preview.py
+
+      - name: Commit updated preview
+        run: |
+          if git diff --quiet -- assets/CV-preview.png; then
+            echo "CV preview already up to date."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/CV-preview.png
+          git commit -m "chore: update CV preview"
+
+          BRANCH="${{ github.event.repository.default_branch }}"
+          git pull --rebase origin "$BRANCH"
+          git push origin "HEAD:$BRANCH"
