@@ -1,106 +1,158 @@
 <!doctype html>
-<html lang="it">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f4f0">
-  <meta name="description" content="Francesco — progetti, data science, sistemi e ricerca.">
-  <title>FreyFlyy — Portfolio</title>
+  <meta name="theme-color" content="#171614">
+  <meta name="description" content="Francesco (FreyFlyy) — personal profile, projects and contact." data-it-content="Francesco (FreyFlyy) — profilo personale, progetti e contatti.">
+  <title data-it="Francesco Scolz - Pagina personale">Francesco Scolz — Personal page</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
-  <header class="wrap top">
-    <a class="brand" href="#home">freyflyy<span>.</span></a>
-    <nav aria-label="Navigazione">
-      <a href="#projects">Progetti</a><a href="#about">Profilo</a>
-      <a href="#contact">Contatti</a><a href="https://github.com/FreyFlyy">GitHub ↗</a>
-    </nav>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#home">FreyFlyy</a>
+      <nav aria-label="Navigation" data-it-aria-label="Navigazione">
+        <a href="#about" data-it="Profilo">Profile</a>
+        <a href="#education" data-it="Istruzione">Education</a>
+        <a href="#projects" data-it="Progetti">Projects</a>
+        <a href="#contact" data-it="Contatti">Contacts</a>
+        <a href="https://github.com/FreyFlyy">GitHub</a>
+        <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch to Italian">IT</button>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section class="wrap hero" id="home">
-      <div>
-        <div class="eyebrow">Portfolio personale / <span id="hero-year">2026</span></div>
-        <h1>Costruisco.<br><em>Analizzo.</em><br>Imparo.</h1>
-        <p class="intro">Sono Francesco. Mi interessano data science, machine learning, sistemi Linux e strumenti software costruiti per risolvere problemi reali.</p>
-        <div class="actions">
-          <a class="btn primary" href="#projects">Progetti ↓</a>
-          <a class="btn" href="https://github.com/FreyFlyy">Profilo GitHub ↗</a>
-        </div>
+  <main class="wrap">
+    <section class="intro" id="home">
+      <div class="intro-text">
+        <p class="kicker" data-it="Chi sono">About me</p>
+        <h1 data-it="Ciao, sono Francesco.">Hi, I'm Francesco.</h1>
+        <p class="lead" data-it="Mi occupo di codice, dati e sistemi. Questo è il mio spazio personale, dove raccolgo i progetti a cui lavoro e gli argomenti che seguo.">I work with code, data and systems. This is my personal space, where I collect the projects I work on and the topics I follow.</p>
       </div>
-      <aside class="terminal" aria-label="Interessi tecnici">
-        <div class="term-body">
-          <div><b>Interessi</b></div>
-          <div>— Data science</div><div>— Machine learning</div>
-          <div>— Linux e sistemi</div><div>— Software open source</div>
-        </div>
-      </aside>
-    </section>
 
-    <section class="section" id="projects">
-      <div class="wrap">
-        <div class="section-head">
-          <div><div class="eyebrow">01 / Lavori</div><h2>Progetti</h2></div>
-          <div class="sub">Codice, esperimenti e strumenti.</div>
-        </div>
-        <div class="project-tools" role="group" aria-label="Filtra progetti">
-          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">Tutti</button>
-          <button class="filter-btn" type="button" data-filter="software" aria-pressed="false">Software</button>
-          <button class="filter-btn" type="button" data-filter="security" aria-pressed="false">Sicurezza</button>
-          <button class="filter-btn" type="button" data-filter="data" aria-pressed="false">Data science</button>
-          <label><span class="visually-hidden">Cerca progetti</span><input class="search-input" id="project-search" type="search" placeholder="Cerca un progetto…" aria-label="Cerca progetti"></label>
-        </div>
-        <div class="grid" id="project-grid">
-          <a class="card" data-category="software" href="https://github.com/FreyFlyy/Redoubt">
-            <div class="card-top"><span>01 — PRIVACY</span><span>↗</span></div>
-            <h3>Redoubt</h3>
-            <p>Applicazione di messaggistica P2P con cifratura end-to-end e attenzione alla sicurezza del client.</p>
-            <div class="tags"><span class="tag">Python</span><span class="tag">Cryptography</span><span class="tag">Open source</span></div>
-          </a>
-          <a class="card" data-category="security" href="https://github.com/FreyFlyy">
-            <div class="card-top"><span>02 — SECURITY</span><span>↗</span></div>
-            <h3>LightIDS</h3>
-            <p>Sistema di intrusion detection per sperimentare con analisi del traffico e sicurezza di rete.</p>
-            <div class="tags"><span class="tag">Security</span><span class="tag">Python</span><span class="tag">Networking</span></div>
-          </a>
-          <a class="card" data-category="data" href="https://github.com/FreyFlyy/data-science-projects">
-            <div class="card-top"><span>03 — DATA</span><span>↗</span></div>
-            <h3>Data Science Lab</h3>
-            <p>Notebook, analisi esplorative e modelli di machine learning.</p>
-            <div class="tags"><span class="tag">Data science</span><span class="tag">ML</span><span class="tag">Python</span></div>
-          </a>
-        </div>
-        <p class="project-empty" id="project-empty" hidden>Nessun progetto corrisponde alla ricerca.</p>
-      </div>
+      <figure class="photo portrait">
+        <img src="images/Profile.png" alt="Photo of Francesco" data-it-alt="Foto di Francesco" width="800" height="800">
+      </figure>
     </section>
 
     <section class="section" id="about">
-      <div class="wrap">
-        <div class="section-head"><div><div class="eyebrow">02 / Profilo</div><h2>Profilo</h2></div></div>
-        <div class="about">
-          <p>Mi interessa capire come funzionano i sistemi e trasformare le idee in progetti verificabili. Qui raccolgo il lavoro su software, dati, matematica e fisica.</p>
-          <div class="stack">
-            <span>Python</span><span>Linux</span><span>Git</span><span>Data analysis</span>
-            <span>Machine learning</span><span>Networking</span><span>SQL</span><span>Open source</span>
+      <h2 data-it="Profilo">Profile</h2>
+
+      <!-- To enable the slideshow, add more than one <img> inside the same figure.photo.
+           With a single image it stays a simple image. -->
+      <div class="story">
+        <article class="story-row">
+          <figure class="photo story-photo">
+            <img src="images/Experimenting.png" alt="Experimenting and working on code" data-it-alt="Sperimentazione e lavoro sul codice" loading="lazy">
+          </figure>
+          <div class="story-text">
+            <p data-it="All'inizio i miei interessi spaziavano tra matematica, fisica e biologia: mi piaceva esplorare discipline diverse e capire come funzionano le cose. Con il tempo mi sono orientato verso l'informatica, dove ho trovato il modo di unire logica, sistemi e praticità.">At first my interests ranged across mathematics, physics and biology: I enjoyed exploring different subjects and understanding how things work. Over time I settled on computer science, where I found a way to combine logic, systems and practicality.</p>
           </div>
-        </div>
+        </article>
+
+        <article class="story-row">
+          <figure class="photo story-photo">
+            <img src="images/Working.png" alt="Working on projects and data" data-it-alt="Al lavoro su progetti e dati" loading="lazy">
+          </figure>
+          <div class="story-text">
+            <p data-it="Quest'anno ho spaziato tra reti, crittografia e machine learning, muovendomi tra sicurezza, dati e sistemi. Uso soprattutto Python su Linux e pubblico i miei progetti su GitHub come software open source.">This year I have explored networking, cryptography and machine learning, moving between security, data and systems. I mainly use Python on Linux and publish my projects on GitHub as open source software.</p>
+          </div>
+        </article>
+
+        <article class="story-row">
+          <figure class="photo story-photo">
+            <img src="images/Longobardi.jpg" alt="Basketball" data-it-alt="Pallacanestro" loading="lazy">
+          </figure>
+          <div class="story-text">
+            <p data-it="Fuori dal computer, mi piace giocare a pallacanestro. Nonostante non sia di mio interesse giocare nelle divisioni d'eccellenza, mi piace giocare con persone più brave per imparare sempre qualcosa">Outside the computer, I like playing basketball. Although I'm not interested in playing in top-tier divisions, I enjoy playing with more skilled people so I can always learn something.</p>
+          </div>
+        </article>
       </div>
+    </section>
+
+    <section class="section" id="education">
+      <h2 data-it="Istruzione">Education</h2>
+      <div class="education">
+        <article class="edu-item">
+          <figure class="photo edu-photo">
+            <img src="images/CyberChallenge.png" alt="Cyberchallenge.IT program" data-it-alt="Percorso Cyberchallenge" loading="lazy">
+            <img src="images/Madrhacks.jpg" alt="Madrhacks" loading="lazy">
+            <img src="images/Setup.jpg" alt="Setup" loading="lazy">
+          </figure>
+          <div class="edu-text">
+            <h3 data-it="Percorso Cyberchallenge.IT">Cyberchallenge.IT Program</h3>
+            <p class="edu-date" data-it="Feb 26 — Mag 26">Feb 26 — May 26</p>
+            <p class="edu-desc" data-it="Percorso di formazione ed esercitazione pratica su temi di cybersecurity. Partecipazione tramite la squadra dell'Università di Udine per anno 2026">A training and hands-on program on cybersecurity topics. Participated through the UniUD team in 2026.</p>
+          </div>
+        </article>
+
+        <article class="edu-item">
+          <figure class="photo edu-photo">
+            <img src="images/Marinelli.jpg" alt="School logo" data-it-alt="Logo Liceo" loading="lazy">
+            <img src="images/Sede_marinelli.jpg" alt="School building" data-it-alt="Sede Liceo" loading="lazy">
+          </figure>
+          <div class="edu-text">
+            <h3 data-it="Liceo Scientifico G. Marinelli">G. Marinelli Scientific High School</h3>
+            <p class="edu-date" data-it="Set 22 — Presente">Sep 22 — Present</p>
+            <p class="edu-desc" data-it="Studio scientifico tradizionale per conseguire una maturità scientifica. Eccellenza matematica e vincitore della fase d'istituto delle olimpiadi di Fisica per l'anno 26/27">Traditional scientific education leading to a scientific high school diploma. Excellence in mathematics and winner of the school round of the Physics Olympiad for the 2026/27 school year.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <h2 data-it="Progetti">Projects</h2>
+      <p class="section-intro" data-it="Una selezione di progetti tra software, sicurezza e dati. Codice e dettagli sono disponibili su GitHub.">A selection of work across software, security and data. Code and details are available on GitHub.</p>
+
+      <article class="project">
+        <figure class="photo project-photo">
+          <img src="images/Redoubt.png" alt="Redoubt project image" data-it-alt="Immagine del progetto Redoubt" loading="lazy">
+          <img src="images/Redoubt_screenshot.png" alt="Redoubt project screenshot" data-it-alt="Screenshot del progetto Redoubt" loading="lazy">
+        </figure>
+        <div class="project-text">
+          <h3>Redoubt</h3>
+          <p data-it="Applicazione di messaggistica peer-to-peer che offre cifratura end-to-end, contatti autenticati e protezione contro l'osservazione passiva della rete e attacchi attivi man-in-the-middle.">Peer-to-peer messaging application providing end-to-end encryption, authenticated contacts, and protection against passive network observation and active man-in-the-middle attacks.</p>
+          <p class="project-link"><a href="https://github.com/FreyFlyy/Redoubt" data-it="Vedi su GitHub →">View on GitHub →</a></p>
+        </div>
+      </article>
+
+      <article class="project">
+        <figure class="photo project-photo">
+          <img src="images/LightIDS.png" alt="LightIDS project image" data-it-alt="Immagine del progetto LightIDS" loading="lazy">
+          <img src="images/LightIDS_screenshot.png" alt="LightIDS project screenshot" data-it-alt="Immagine del progetto LightIDS" loading="lazy">
+        </figure>
+        <div class="project-text">
+          <h3>LightIDS</h3>
+          <p data-it="Sistema di rilevamento intrusioni leggero e basato su euristiche, per l'analisi del traffico di rete in tempo reale e il rilevamento di anomalie in ambienti domestici.">A lightweight, heuristic-based Intrusion Detection System for real-time network traffic analysis and anomaly detection in home labs.</p>
+          <p class="project-link"><a href="https://github.com/FreyFlyy/light-ids" data-it="Vedi su GitHub →">View on GitHub →</a></p>
+        </div>
+      </article>
+
+      <article class="project">
+        <figure class="photo project-photo">
+          <img src="images/Data_science_1.png" alt="Data Science Lab project image" data-it-alt="Immagine del progetto Data Science Lab" loading="lazy">
+          <img src="images/Data_science_2.png" alt="Data Science Lab project image" data-it-alt="Immagine del progetto Data Science Lab" loading="lazy">
+        </figure>
+        <div class="project-text">
+          <h3>Data Science Lab</h3>
+          <p data-it="Una raccolta di progetti Python interattivi e didattici, pensati per esplorare e approfondire diversi ambiti scientifici, dalla modellazione matematica di base alla Data Science avanzata, principalmente tramite l'ambiente Jupyter Notebook.">A collection of interactive and educational Python projects, designed to explore and deepen various scientific fields, from basic mathematical modeling to advanced Data Science, primarily using the Jupyter Notebook environment</p>
+          <p class="project-link"><a href="https://github.com/FreyFlyy/data-science-projects" data-it="Vedi su GitHub →">View on GitHub →</a></p>
+        </div>
+      </article>
     </section>
 
     <section class="section" id="contact">
-      <div class="wrap">
-        <div class="contact">
-          <div><div class="eyebrow">03 / Contatti</div><h2>Contatti</h2><div class="sub">Feedback, collaborazioni e discussioni tecniche.</div></div>
-          <a class="btn primary" href="https://github.com/FreyFlyy">Profilo GitHub ↗</a>
-        </div>
-      </div>
+      <h2 data-it="Contatti">Contacts</h2>
+      <p data-it="Per feedback, collaborazioni o proposte commerciali, mi trovi su GitHub.">For feedback, collaborations or business proposals, you can find me on GitHub.</p>
+      <p class="project-link"><a href="https://github.com/FreyFlyy">github.com/FreyFlyy →</a></p>
     </section>
   </main>
 
-  <footer class="wrap footer">
-    <span>© <span id="year">2026</span> FreyFlyy</span>
-    <span>HTML · CSS · JavaScript</span><a href="#home">Torna su ↑</a>
+  <footer class="wrap site-footer">
+    <p>© <span id="year">2026</span> Francesco · FreyFlyy</p>
+    <p><a href="#home" data-it="Torna su ↑">Back to top ↑</a></p>
   </footer>
 </body>
 </html>
