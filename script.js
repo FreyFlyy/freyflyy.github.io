@@ -322,7 +322,44 @@
     applyLanguage(language);
   }
 
+  /**
+   * Recupera l'ultima release stabile di Redoubt e aggiorna il badge versione.
+   * L'endpoint releases/latest ignora prerelease e draft.
+   */
+  function initRedoubtVersion() {
+    const versionElement = document.querySelector("#redoubt-version");
+
+    if (!versionElement) {
+      return;
+    }
+
+    fetch("https://api.github.com/repos/FreyFlyy/Redoubt/releases/latest", {
+      headers: {
+        Accept: "application/vnd.github+json"
+      }
+    })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`GitHub API error: ${response.status}`);
+        }
+
+        return response.json();
+      })
+      .then((release) => {
+        const source = String(release.tag_name || release.name || "").trim();
+        const match = /^v?(\d+\.\d+\.\d+)/.exec(source);
+
+        if (match) {
+          versionElement.textContent = `v${match[1]}`;
+        }
+      })
+      .catch(() => {
+        /* In caso di errore resta la versione di fallback nell'HTML */
+      });
+  }
+
   updateYear();
   initCarousels();
   initLanguage();
+  initRedoubtVersion();
 })();

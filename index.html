@@ -154,19 +154,74 @@
 
     <section class="section" id="projects">
       <h2 data-it="Progetti">Projects</h2>
-      <p class="section-intro" data-it="Una selezione di progetti tra software, sicurezza e dati. Codice e dettagli sono disponibili su GitHub.">A selection of work across software, security and data. Code and details are available on GitHub.</p>
+      <p class="section-intro" data-it="Una selezione di progetti tra software, sicurezza e dati. Redoubt è il progetto di punta; codice e dettagli degli altri progetti sono disponibili su GitHub.">A selection of work across software, security and data. Redoubt is the flagship project; code and details for the other projects are available on GitHub.</p>
 
-      <article class="project">
-        <figure class="photo project-photo">
-          <img src="images/Redoubt.png" alt="Redoubt project image" data-it-alt="Immagine del progetto Redoubt" loading="lazy">
-          <img src="images/Redoubt_screenshot.png" alt="Redoubt project screenshot" data-it-alt="Screenshot del progetto Redoubt" loading="lazy">
+    <section class="section redoubt-featured" id="redoubt">
+      <p class="kicker" data-it="Progetto in evidenza · #1">Featured project · #1</p>
+      <h2>Redoubt</h2>
+      <p class="redoubt-tagline" data-it="Un'applicazione di messaggistica peer-to-peer con cifratura end-to-end e runtime client rafforzato, pensata per ridurre al minimo i dati esposti a chi osserva la rete e a chi ispeziona lo storage offline.">A peer-to-peer messaging application with end-to-end encryption and a hardened client runtime, designed to minimize the data exposed to network observers and offline storage inspection.</p>
+
+      <div class="redoubt-hero">
+        <figure class="photo redoubt-media">
+          <img src="images/Redoubt.png" alt="Redoubt logo" data-it-alt="Logo di Redoubt" loading="lazy">
+          <img src="images/Redoubt_screenshot.png" alt="Redoubt terminal chat interface" data-it-alt="Interfaccia chat da terminale di Redoubt" loading="lazy">
+          <img src="images/Redoubt_header.jpg" alt="Redoubt badges and release quality metrics" data-it-alt="Badge e metriche di qualità delle release di Redoubt" loading="lazy">
         </figure>
-        <div class="project-text">
-          <h3>Redoubt</h3>
-          <p data-it="Applicazione di messaggistica peer-to-peer che offre cifratura end-to-end, contatti autenticati e protezione contro l'osservazione passiva della rete e attacchi attivi man-in-the-middle.">Peer-to-peer messaging application providing end-to-end encryption, authenticated contacts, and protection against passive network observation and active man-in-the-middle attacks.</p>
-          <p class="project-link"><a href="https://github.com/FreyFlyy/Redoubt" data-it="Vedi su GitHub →">View on GitHub →</a></p>
+
+        <div class="redoubt-body">
+          <ul class="badge-row" aria-label="Highlights" data-it-aria-label="Punti salienti">
+            <li class="badge badge-accent" id="redoubt-version">v2.3.4</li>
+            <li class="badge">Python 3.12+</li>
+            <li class="badge">Linux · Windows</li>
+            <li class="badge">AGPL-3.0-only</li>
+            <li class="badge badge-strong" data-it="Quality Gate superato">Quality Gate passed</li>
+            <li class="badge badge-strong" data-it="Copertura 93%">93% coverage</li>
+            <li class="badge badge-strong" data-it="Affidabilità A">Reliability A</li>
+            <li class="badge badge-strong">OpenSSF Best Practices</li>
+            <li class="badge badge-strong" data-it="OpenSSF Baseline · Livello 2">OpenSSF Baseline · Level 2</li>
+          </ul>
+
+          <p class="redoubt-summary" data-it="Nessun server centrale di messaggistica, nessuna identità gestita da un provider: solo comunicazione diretta tra peer, chiavi generate localmente e verifica fuori banda delle impronte digitali. Rilasciato per Linux e Windows con installer automatici, suite di test e controlli di sicurezza in CI.">No central messaging server, no provider-managed identity: direct peer-to-peer communication, locally generated cryptographic keys and out-of-band fingerprint verification. Shipped for Linux and Windows with automated installers, a test suite and CI security checks.</p>
+
+          <p class="redoubt-actions">
+            <a class="button" href="https://github.com/FreyFlyy/Redoubt/releases/latest" data-it="Scarica l'ultima release">Download latest release</a>
+            <a class="button button-ghost" href="https://github.com/FreyFlyy/Redoubt" data-it="Codice su GitHub →">Source on GitHub →</a>
+            <a class="redoubt-doc-link" href="https://github.com/FreyFlyy/Redoubt/blob/main/ARCHITECTURE.md" data-it="Architettura e threat model →">Architecture &amp; threat model →</a>
+          </p>
         </div>
-      </article>
+      </div>
+
+      <h3 class="redoubt-subhead" data-it="Risultati e caratteristiche">Achievements &amp; features</h3>
+      <div class="redoubt-features">
+        <article class="achievement">
+          <h4 data-it="Cifratura end-to-end">End-to-end encryption</h4>
+          <p data-it="Doppio ratchet con chiavi di messaggio forward-secure, X25519, HKDF, AES-GCM e identità locale protetta da Argon2id.">Double Ratchet with forward-secure message keys, X25519, HKDF, AES-GCM and a local identity protected by Argon2id.</p>
+        </article>
+        <article class="achievement">
+          <h4 data-it="Vero peer-to-peer">True peer-to-peer</h4>
+          <p data-it="Connessione diretta tra contatti autenticati con chiave pubblica statica e verifica delle impronte; trasporto Tor v3 onion opzionale e senza porte aperte.">Direct connections between peers authenticated with static public keys and fingerprint verification; optional Tor v3 onion transport without opening any port.</p>
+        </article>
+        <article class="achievement">
+          <h4 data-it="Runtime client rafforzato">Hardened client runtime</h4>
+          <p data-it="Database cifrato con SQLCipher, cifratura aggiuntiva dei campi sensibili, pacchetti a dimensione fissa di 4096 byte, rate limiting e protezione della memoria best-effort.">SQLCipher-encrypted database with extra field-level encryption, fixed 4096-byte padded packets, rate limiting and best-effort secure memory.</p>
+        </article>
+        <article class="achievement">
+          <h4 data-it="Qualità e sicurezza misurate">Measured quality &amp; security</h4>
+          <p data-it="SonarCloud Quality Gate superato, Reliability A e 93% di copertura; OpenSSF Best Practices e OpenSSF Baseline Livello 2; test pytest, Ruff, pip-audit e Bandit in CI.">SonarCloud Quality Gate passed, Reliability A and 93% coverage; OpenSSF Best Practices and OpenSSF Baseline Level 2; pytest, Ruff, pip-audit and Bandit in CI.</p>
+        </article>
+        <article class="achievement">
+          <h4 data-it="Pronto per l'installazione">Ready to install</h4>
+          <p data-it="AppImage per Linux e installer/archivio Windows, script di installazione in una riga, release automatizzate con GitHub Actions e checksum SHA256.">Linux AppImage and Windows installer/ZIP, one-line install scripts, automated GitHub Actions releases and SHA256 checksums.</p>
+        </article>
+        <article class="achievement">
+          <h4 data-it="Open source e ben documentato">Open source &amp; well documented</h4>
+          <p data-it="Licenza AGPL-3.0-only, architettura modulare in Python/Textual, documentazione di architettura, threat model, policy di sicurezza, governance e contribuzione.">AGPL-3.0-only license, modular Python/Textual architecture, and documentation covering architecture, threat model, security policy, governance and contribution.</p>
+        </article>
+      </div>
+
+      <p class="redoubt-note" data-it="Stato di sicurezza: progetto in sviluppo attivo. I meccanismi di sicurezza hanno limiti implementativi documentati e non sono ancora stati sottoposti a un audit crittografico indipendente.">Security status: actively developed project. Its security mechanisms have documented implementation limitations and have not yet been independently cryptographically audited.</p>
+    </section>
+
 
       <article class="project">
         <figure class="photo project-photo">
@@ -201,6 +256,35 @@
       </article>
     </section>
 
+    <section class="section support" id="support">
+      <h2 data-it="Sostieni il mio lavoro">Support my work</h2>
+      <div class="support-grid">
+        <div class="support-left">
+          <p data-it="Sviluppo e mantengo in modo indipendente software open source dedicato a privacy, sicurezza e ingegneria dei sistemi.">I independently develop and maintain open-source software focused on privacy, security and systems engineering.</p>
+          <p>
+            <span data-it="Il mio progetto principale, ">My main project, </span><strong>Redoubt</strong><span data-it=", è un'applicazione di messaggistica peer-to-peer progettata attorno a cifratura end-to-end, identità controllate dall'utente e comunicazione decentralizzata.">, is a peer-to-peer messaging application designed around end-to-end encryption, user-controlled identities and decentralized communication.</span>
+          </p>
+          <p data-it="Mantenere software orientato alla sicurezza richiede sviluppo continuo, test, documentazione e un impegno a lungo termine.">Maintaining security-oriented software requires continuous development, testing, documentation and long-term commitment.</p>
+        </div>
+
+        <div class="support-right">
+          <p data-it="Le sponsorizzazioni aiutano a sostenere questo lavoro, permettendomi di dedicare più tempo e risorse a:">Sponsorships help support this work, allowing me to dedicate more time and resources to:</p>
+          <ul class="support-list">
+            <li data-it="Rafforzamento della sicurezza e revisione indipendente.">Security hardening and independent review.</li>
+            <li data-it="Test di affidabilità e supporto multipiattaforma.">Reliability testing and cross-platform support.</li>
+            <li data-it="Sviluppo del protocollo e documentazione.">Protocol development and documentation.</li>
+            <li data-it="Manutenzione a lungo termine dei progetti open source.">Long-term maintenance of open-source projects.</li>
+          </ul>
+          <p data-it="Credo che l'infrastruttura software critica debba restare aperta, trasparente e manutenibile in modo indipendente.">I believe critical software infrastructure should remain open, transparent and independently maintainable.</p>
+          <p class="support-cta" data-it="Se ritieni utile il mio lavoro, considera di sostenerne lo sviluppo.">If you find my work valuable, consider supporting its development.</p>
+          <p class="support-action">
+            <a class="button" href="https://github.com/sponsors/FreyFlyy" data-it="Diventa uno sponsor su GitHub">Become a GitHub Sponsor</a>
+          </p>
+          <p class="support-note" data-it="Ogni contributo è apprezzato, indipendentemente dalla cifra.">All contributions are appreciated, regardless of size.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="contact">
       <h2 data-it="Contatti">Contacts</h2>
       <p data-it="Per feedback, collaborazioni o proposte commerciali, mi trovi su GitHub, LinkedIn, Hugging Face o via email.">For feedback, collaborations or business proposals, you can reach me on GitHub, LinkedIn, Hugging Face or by email.</p>
@@ -209,9 +293,6 @@
         <p class="project-link"><a href="https://www.linkedin.com/in/francesco-scolz/">LinkedIn →</a></p>
         <p class="project-link"><a href="https://huggingface.co/freyflyy">Hugging Face →</a></p>
         <p class="project-link"><a href="mailto:francesco.scolz@gmail.com">Email →</a></p>
-        <p class="project-link">
-          <a href="https://github.com/sponsors/FreyFlyy" data-it="Sponsorizzami →">Sponsor me →</a>
-        </p>
       </div>
     </section>
   </main>
