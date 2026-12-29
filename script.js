@@ -220,7 +220,7 @@
       ...document.querySelectorAll("[data-it]")
     ].map((element) => ({
       element,
-      en: element.textContent,
+      en: element.innerHTML,
       it: element.dataset.it
     }));
 
@@ -267,7 +267,7 @@
       document.documentElement.lang = isItalian ? "it" : "en";
 
       textItems.forEach(({ element, en, it }) => {
-        element.textContent = isItalian ? it : en;
+        element.innerHTML = isItalian ? it : en;
       });
 
       altItems.forEach(({ element, en, it }) => {

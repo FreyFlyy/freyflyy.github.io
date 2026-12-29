@@ -55,9 +55,47 @@
             >
           </figure>
           <p class="cv-actions">
-            <a class="button" href="assets/CV.pdf" download data-it="Scarica il CV (PDF)">Download CV (PDF)</a>
+            <a class="button" href="assets/CV.pdf" download data-it="Scarica il CV (PDF)">Download ATS-compliant&#10;CV (PDF)</a>
           </p>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="approach">
+      <h2 data-it="Come lavoro">How I work</h2>
+      <div class="manifesto-layout">
+        <div class="manifesto">
+          <p class="manifesto-lead" data-it="Non mi distinguo perché scrivo codice: mi distinguo perché ne rispondo.">I don't stand out because I write code: I stand out because I'm accountable for it.</p>
+          <ul class="manifesto-list">
+            <li data-it="Valido modelli e software con <strong>metriche legate al costo reale degli errori</strong>, non solo con quelle standard.">I validate models and software with <strong>metrics tied to the real cost of errors</strong>, not just standard ones.</li>
+            <li data-it="Verifico la sicurezza con <strong>threat model</strong>, test e analisi automatiche.">I verify security with <strong>threat models</strong>, tests and automated analysis.</li>
+            <li data-it="Progetto partendo da <strong>assunzioni esplicite</strong> e casi peggiori, costruendo con le failure in mente: il software si rompe sempre e comunque, quindi deve essere veloce da sistemare.">I design from <strong>explicit assumptions</strong> and worst cases, building with failures in mind: software always breaks anyway, so it has to be fast to fix.</li>
+            <li data-it="Consegno <strong>software testato</strong> e, quando si rompe, <strong>lo correggo</strong>. Il mio storico è pubblico.">I deliver <strong>tested software</strong> and, when it breaks, <strong>I fix it</strong>. My record is public.</li>
+          </ul>
+          <p class="manifesto-note" data-it="Uso gli LLM per andare più veloce; la responsabilità del risultato resta mia.">I use LLMs to move faster; responsibility for the outcome remains mine.</p>
+        </div>
+        <div class="manifesto-proof">
+          <p class="proof-title" data-it="Eccone la prova">Here's the proof</p>
+          <div class="proof-links">
+            <a class="proof-link" href="#redoubt">
+              <span class="proof-icon">
+                <img src="images/Redoubt.png" alt="Redoubt logo" data-it-alt="Logo di Redoubt" width="500" height="500" loading="lazy">
+              </span>
+              <span class="proof-caption">Redoubt →</span>
+            </a>
+            <a class="proof-link" href="https://github.com/FreyFlyy/data-science-projects/tree/main/taiwan-robust-explainable-credit-lend-(ENG)">
+              <span class="proof-icon proof-icon-uci">
+                <img src="images/Data_science_1.png" alt="UCI Taiwan Credit Lending chart" data-it-alt="Grafico UCI Taiwan Credit Lending" width="1307" height="647" loading="lazy">
+              </span>
+              <span class="proof-caption">UCI  Taiwan Credit Lending →</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="why-ai">
+        <h3 data-it="Perché non usare l'AI?">Why not use AI for everything?</h3>
+        <p data-it="Le AI, per loro natura, <strong>non rispondono giuridicamente</strong> e non hanno una reputazione o uno storico da mantenere. Un giorno potrebbero commettere errori, o peggio rivoltarsi, ed <strong>a perderci sarebbero soltanto i manutentori</strong>.">AI, by its very nature, <strong>cannot be held legally accountable</strong> and has no reputation or track record to maintain. One day it might make mistakes, or turn against us, and <strong>the only ones who would lose would be the maintainers</strong>.</p>
       </div>
     </section>
 
@@ -170,15 +208,16 @@
 
         <div class="redoubt-body">
           <ul class="badge-row" aria-label="Highlights" data-it-aria-label="Punti salienti">
-            <li class="badge badge-accent" id="redoubt-version">v2.3.4</li>
+            <li class="badge badge-accent" id="redoubt-version">Redoubt</li>
             <li class="badge">Python 3.12+</li>
             <li class="badge">Linux · Windows</li>
             <li class="badge">AGPL-3.0-only</li>
             <li class="badge badge-strong" data-it="Quality Gate superato">Quality Gate passed</li>
-            <li class="badge badge-strong" data-it="Copertura 93%">93% coverage</li>
+            <li class="badge badge-strong" data-it="Copertura >90%">90% coverage</li>
             <li class="badge badge-strong" data-it="Affidabilità A">Reliability A</li>
-            <li class="badge badge-strong">OpenSSF Best Practices</li>
-            <li class="badge badge-strong" data-it="OpenSSF Baseline · Livello 2">OpenSSF Baseline · Level 2</li>
+            <li class="badge badge-silver" data-it="OpenSSF Best Practices · Argento">OpenSSF Best Practices · Silver</li>
+            <li class="badge badge-blue" data-it="OpenSSF Baseline · Livello 2">OpenSSF Baseline · Level 2</li>
+            <li class="badge badge-strong badge-superstrong" data-it="Meno di 200 repository al&#10;mondo con questi badge">Less than 200 repositories &#10;worldwide with these badges</li>
           </ul>
 
           <p class="redoubt-summary" data-it="Nessun server centrale di messaggistica, nessuna identità gestita da un provider: solo comunicazione diretta tra peer, chiavi generate localmente e verifica fuori banda delle impronte digitali. Rilasciato per Linux e Windows con installer automatici, suite di test e controlli di sicurezza in CI.">No central messaging server, no provider-managed identity: direct peer-to-peer communication, locally generated cryptographic keys and out-of-band fingerprint verification. Shipped for Linux and Windows with automated installers, a test suite and CI security checks.</p>
@@ -207,7 +246,7 @@
         </article>
         <article class="achievement">
           <h4 data-it="Qualità e sicurezza misurate">Measured quality &amp; security</h4>
-          <p data-it="SonarCloud Quality Gate superato, Reliability A e 93% di copertura; OpenSSF Best Practices e OpenSSF Baseline Livello 2; test pytest, Ruff, pip-audit e Bandit in CI.">SonarCloud Quality Gate passed, Reliability A and 93% coverage; OpenSSF Best Practices and OpenSSF Baseline Level 2; pytest, Ruff, pip-audit and Bandit in CI.</p>
+          <p data-it="SonarCloud Quality Gate superato, Reliability A e 93% di copertura; OpenSSF Best Practices Argento e OpenSSF Baseline Livello 2; test pytest, Ruff, pip-audit e Bandit in CI.">SonarCloud Quality Gate passed, Reliability A and 93% coverage; OpenSSF Best Practices Silver and OpenSSF Baseline Level 2; pytest, Ruff, pip-audit and Bandit in CI.</p>
         </article>
         <article class="achievement">
           <h4 data-it="Pronto per l'installazione">Ready to install</h4>
