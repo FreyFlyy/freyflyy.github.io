@@ -1308,6 +1308,20 @@ h1 {
   margin: 0 0 1em;
 }
 
+.current-work-list {
+  margin: 0;
+  padding-left: 22px;
+  color: var(--muted);
+}
+
+.current-work-list li {
+  margin-bottom: 6px;
+}
+
+.current-work-list li::marker {
+  color: var(--accent);
+}
+
 .support-list {
   margin: 0 0 1em;
   padding-left: 22px;
